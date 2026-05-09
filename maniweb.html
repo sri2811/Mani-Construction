@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mani Construction – K. Subramanian | Tenkasi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --brown-deep:  #2B1A0E;
+      --brown-mid:   #4A2C13;
+      --brown-warm:  #6B3F1F;
+      --brown-light: #A0622A;
+      --gold:        #C9933A;
+      --gold-bright: #E8B84B;
+      --gold-pale:   #F5D98B;
+      --cream:       #FAF3E8;
+      --cream-dark:  #EDE0CC;
+      --text-dark:   #1C0F05;
+      --text-muted:  #7A5A3A;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Lato', sans-serif; background: var(--cream); color: var(--text-dark); overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--brown-deep); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 999;
+      background: rgba(43,26,14,0.97); backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 72px;
+    }
+    .nav-logo-main { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900; color: var(--gold-bright); letter-spacing: 1px; }
+    .nav-logo-sub  { font-size: 0.63rem; letter-spacing: 3px; text-transform: uppercase; color: var(--cream-dark); display: block; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--cream-dark); text-decoration: none;
+      font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 700;
+      transition: color .3s; position: relative; padding-bottom: 4px;
+    }
+    .nav-links a::after { content:''; position:absolute; bottom:0; left:0; width:0; height:1px; background:var(--gold-bright); transition:width .3s; }
+    .nav-links a:hover { color: var(--gold-bright); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta { background: var(--gold); color: var(--brown-deep) !important; padding: .4rem 1.2rem !important; font-weight:700!important; }
+    .nav-cta:hover { background: var(--gold-bright) !important; }
+    .nav-cta::after { display:none!important; }
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+    .hamburger span { display:block; width:25px; height:2px; background:var(--gold); transition:all .3s; }
+
+    #hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(150deg, rgba(43,26,14,.95) 0%, rgba(74,44,19,.88) 55%, rgba(107,63,31,.72) 100%),
+        url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80') center/cover no-repeat;
+      display: flex; align-items: center; padding: 0 5%;
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content:''; position:absolute; right:-60px; top:0;
+      width:320px; height:100%;
+      background: linear-gradient(135deg, transparent 40%, rgba(201,147,58,.1) 100%);
+      transform: skewX(-8deg);
+    }
+    .hero-inner { max-width: 720px; animation: heroUp 1s ease both; }
+    @keyframes heroUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+
+    .hero-badge {
+      display:inline-flex; align-items:center; gap:.8rem;
+      background:rgba(201,147,58,.15); border:1px solid rgba(201,147,58,.4);
+      padding:.4rem 1.1rem; font-size:.68rem; letter-spacing:3px;
+      text-transform:uppercase; color:var(--gold-pale); margin-bottom:1.8rem; border-radius:2px;
+    }
+    .hero-badge span { width:6px; height:6px; background:var(--gold-bright); border-radius:50%; animation:pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    #hero h1 {
+      font-family:'Playfair Display',serif; font-size:clamp(2.8rem,7.5vw,5.8rem);
+      font-weight:900; color:var(--cream); line-height:1.06; margin-bottom:.8rem;
+    }
+    #hero h1 em { color:var(--gold-bright); font-style:normal; display:block; }
+    .hero-line { width:80px; height:3px; background:linear-gradient(90deg,var(--gold),var(--gold-pale)); margin:1.4rem 0; }
+    #hero p { font-size:1.02rem; color:rgba(250,243,232,.72); line-height:1.82; max-width:530px; margin-bottom:2.4rem; font-weight:300; }
+    .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; }
+
+    .btn { display:inline-block; padding:.88rem 2.2rem; font-size:.78rem; letter-spacing:2px; text-transform:uppercase; font-weight:700; text-decoration:none; cursor:pointer; border:none; transition:all .3s; }
+    .btn-gold { background:linear-gradient(135deg,var(--gold),var(--gold-bright)); color:var(--brown-deep); box-shadow:0 4px 20px rgba(201,147,58,.4); }
+    .btn-gold:hover { transform:translateY(-3px); box-shadow:0 8px 28px rgba(201,147,58,.55); }
+    .btn-outline { background:transparent; color:var(--cream); border:1.5px solid rgba(250,243,232,.35); }
+    .btn-outline:hover { border-color:var(--gold-bright); color:var(--gold-bright); transform:translateY(-3px); }
+
+    .hero-stats { display:flex; gap:3rem; margin-top:3rem; animation:heroUp 1.3s .3s ease both; flex-wrap:wrap; }
+    .stat-num { font-family:'Playfair Display',serif; font-size:2.8rem; font-weight:900; color:var(--gold-bright); line-height:1; }
+    .stat-label { font-size:.63rem; letter-spacing:2px; text-transform:uppercase; color:rgba(250,243,232,.5); margin-top:3px; }
+
+    .scroll-hint { position:absolute; bottom:2rem; left:50%; transform:translateX(-50%); color:rgba(250,243,232,.35); font-size:.62rem; letter-spacing:2px; text-transform:uppercase; display:flex; flex-direction:column; align-items:center; gap:6px; animation:bounce 2s infinite; }
+    .scroll-hint::after { content:'↓'; font-size:1.1rem; color:var(--gold); }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+    
+    section { padding: 6rem 5%; }
+    .section-label { font-size:.68rem; letter-spacing:4px; text-transform:uppercase; color:var(--gold); font-weight:700; display:flex; align-items:center; gap:.8rem; margin-bottom:.7rem; }
+    .section-label::before { content:''; display:block; width:30px; height:2px; background:var(--gold); }
+    h2 { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,3.1rem); font-weight:900; color:var(--brown-deep); line-height:1.08; margin-bottom:.9rem; }
+    .section-intro { font-size:.95rem; color:var(--text-muted); line-height:1.82; max-width:600px; margin-bottom:3rem; }
+
+    
+    #services { background:var(--brown-deep); }
+    #services .section-label { color:var(--gold-bright); }
+    #services .section-label::before { background:var(--gold-bright); }
+    #services h2 { color:var(--cream); }
+    #services .section-intro { color:rgba(250,243,232,.58); }
+    .services-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1px; background:rgba(201,147,58,.12); border:1px solid rgba(201,147,58,.18); margin-top:1rem; }
+    .service-card { background:var(--brown-deep); padding:2.5rem 2rem; transition:background .35s; position:relative; overflow:hidden; cursor:default; }
+    .service-card::after { content:''; position:absolute; bottom:0; left:0; width:0; height:3px; background:linear-gradient(90deg,var(--gold),var(--gold-bright)); transition:width .4s; }
+    .service-card:hover { background:var(--brown-mid); }
+    .service-card:hover::after { width:100%; }
+    .service-icon { font-size:2.4rem; margin-bottom:1.2rem; display:block; }
+    .service-card h3 { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:var(--gold-pale); margin-bottom:.6rem; }
+    .service-card p { font-size:.87rem; color:rgba(250,243,232,.52); line-height:1.72; }
+
+    
+    #about { background:var(--cream); display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+    .about-visual { position:relative; height:460px; }
+    .about-placeholder { width:76%; height:76%; position:absolute; top:0; left:0; background:linear-gradient(135deg,var(--brown-warm),var(--brown-mid)); border:4px solid var(--cream-dark); box-shadow:14px 14px 0 var(--gold); display:flex; align-items:center; justify-content:center; font-size:5rem; }
+    .about-badge { position:absolute; bottom:0; right:0; width:46%; padding:2rem; background:linear-gradient(135deg,var(--gold),var(--brown-warm)); text-align:center; }
+    .about-badge .big { font-family:'Playfair Display',serif; font-size:3rem; font-weight:900; color:var(--cream); line-height:1; }
+    .about-badge .lbl { font-size:.68rem; letter-spacing:2px; text-transform:uppercase; color:rgba(250,243,232,.8); margin-top:.4rem; }
+    .about-text p { font-size:.93rem; color:var(--text-muted); line-height:1.82; margin-bottom:1rem; }
+    .highlights { display:flex; gap:1.5rem; margin-top:1.8rem; flex-wrap:wrap; }
+    .hl { display:flex; align-items:flex-start; gap:.8rem; }
+    .hl-icon { width:36px; height:36px; flex-shrink:0; background:linear-gradient(135deg,var(--gold),var(--gold-bright)); display:flex; align-items:center; justify-content:center; font-size:1rem; border-radius:2px; margin-top:2px; }
+    .hl-text h4 { font-size:.83rem; font-weight:700; color:var(--brown-deep); margin-bottom:2px; }
+    .hl-text p { font-size:.79rem; color:var(--text-muted); line-height:1.5; }
+
+    
+    #why { background:linear-gradient(135deg,var(--brown-mid),var(--brown-deep)); text-align:center; }
+    #why .section-label { color:var(--gold-bright); justify-content:center; }
+    #why .section-label::before { display:none; }
+    #why h2 { color:var(--cream); }
+    #why .section-intro { color:rgba(250,243,232,.58); margin:0 auto 3rem; }
+    .why-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.5rem; }
+    .why-card { padding:2rem 1.5rem; border:1px solid rgba(201,147,58,.2); transition:border-color .3s,transform .3s; }
+    .why-card:hover { border-color:var(--gold); transform:translateY(-6px); }
+    .why-card .icon { font-size:2.3rem; margin-bottom:1rem; }
+    .why-card h3 { font-family:'Playfair Display',serif; font-size:1.05rem; color:var(--gold-pale); margin-bottom:.5rem; }
+    .why-card p { font-size:.82rem; color:rgba(250,243,232,.5); line-height:1.7; }
+
+    
+    #process { background:var(--cream-dark); text-align:center; }
+    #process h2 { color:var(--brown-deep); }
+    .process-steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:0; margin-top:3rem; }
+    .process-step { padding:2rem 1.5rem; position:relative; }
+    .process-step::after { content:'→'; position:absolute; right:-10px; top:42%; color:var(--gold); font-size:1.5rem; }
+    .process-step:last-child::after { display:none; }
+    .step-num { font-family:'Playfair Display',serif; font-size:3rem; font-weight:900; color:var(--gold); opacity:.28; line-height:1; margin-bottom:.4rem; }
+    .process-step h3 { font-family:'Playfair Display',serif; font-size:1rem; color:var(--brown-deep); margin-bottom:.5rem; }
+    .process-step p { font-size:.81rem; color:var(--text-muted); line-height:1.65; }
+
+    
+    #enquiry { background:var(--brown-deep); display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
+    .enquiry-info .section-label { color:var(--gold-bright); }
+    .enquiry-info .section-label::before { background:var(--gold-bright); }
+    .enquiry-info h2 { color:var(--cream); }
+    .enquiry-info > p { color:rgba(250,243,232,.58); line-height:1.82; font-size:.93rem; margin-bottom:2rem; }
+    .contact-item { display:flex; align-items:flex-start; gap:1rem; margin-bottom:1.5rem; }
+    .c-icon { width:42px; height:42px; flex-shrink:0; background:linear-gradient(135deg,var(--gold),var(--gold-bright)); display:flex; align-items:center; justify-content:center; font-size:1.1rem; border-radius:2px; }
+    .contact-item h4 { font-size:.68rem; letter-spacing:2px; text-transform:uppercase; color:var(--gold-pale); margin-bottom:3px; }
+    .contact-item p,.contact-item a { font-size:.9rem; color:rgba(250,243,232,.72); text-decoration:none; }
+    .contact-item a:hover { color:var(--gold-bright); }
+
+    .enquiry-form { background:var(--brown-mid); padding:2.5rem; border:1px solid rgba(201,147,58,.2); }
+    .enquiry-form h3 { font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--gold-pale); margin-bottom:1.8rem; padding-bottom:1rem; border-bottom:1px solid rgba(201,147,58,.2); }
+    .form-group { margin-bottom:1.2rem; }
+    .form-group label { display:block; font-size:.68rem; letter-spacing:2px; text-transform:uppercase; color:var(--gold-pale); margin-bottom:.5rem; font-weight:700; }
+    .form-group input,.form-group select,.form-group textarea { width:100%; padding:.82rem 1rem; background:rgba(43,26,14,.6); border:1px solid rgba(201,147,58,.25); color:var(--cream); font-family:'Lato',sans-serif; font-size:.9rem; outline:none; transition:border-color .3s; border-radius:0; -webkit-appearance:none; appearance:none; }
+    .form-group input::placeholder,.form-group textarea::placeholder { color:rgba(250,243,232,.28); }
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus { border-color:var(--gold); }
+    .form-group textarea { resize:vertical; min-height:95px; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .btn-submit { width:100%; padding:1rem; background:linear-gradient(135deg,var(--gold),var(--gold-bright)); color:var(--brown-deep); border:none; cursor:pointer; font-family:'Lato',sans-serif; font-size:.78rem; letter-spacing:2px; text-transform:uppercase; font-weight:700; transition:all .3s; margin-top:.4rem; }
+    .btn-submit:hover { transform:translateY(-2px); box-shadow:0 6px 24px rgba(201,147,58,.45); }
+    .form-success { display:none; text-align:center; padding:2.5rem 1rem; }
+    .form-success .tick { font-size:3rem; margin-bottom:.5rem; }
+    .form-success h4 { font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--gold-pale); margin-bottom:.5rem; }
+    .form-success p { font-size:.88rem; color:rgba(250,243,232,.6); line-height:1.7; }
+    .form-success .call-link { color:var(--gold-bright); text-decoration:none; }
+
+    
+    footer { background:#0F0805; border-top:2px solid var(--gold); padding:3rem 5% 1.5rem; }
+    .footer-top { display:grid; grid-template-columns:2fr 1fr 1fr; gap:3rem; margin-bottom:2rem; }
+    .footer-logo { font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:900; color:var(--gold-bright); }
+    .footer-tagline { font-size:.68rem; letter-spacing:2px; color:var(--text-muted); text-transform:uppercase; margin-bottom:1rem; display:block; }
+    .footer-brand p { font-size:.83rem; color:var(--text-muted); line-height:1.7; }
+    .footer-col h4 { font-size:.68rem; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:1.2rem; font-weight:700; }
+    .footer-col ul { list-style:none; }
+    .footer-col ul li { margin-bottom:.6rem; }
+    .footer-col ul li a { color:var(--text-muted); text-decoration:none; font-size:.83rem; transition:color .3s; }
+    .footer-col ul li a:hover { color:var(--gold-bright); }
+    .footer-bottom { border-top:1px solid rgba(201,147,58,.15); padding-top:1.4rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.8rem; }
+    .footer-bottom p { font-size:.76rem; color:var(--text-muted); }
+    .footer-bottom span { color:var(--gold); }
+
+    
+    #topBtn { position:fixed; bottom:2rem; right:2rem; width:44px; height:44px; background:linear-gradient(135deg,var(--gold),var(--gold-bright)); color:var(--brown-deep); border:none; cursor:pointer; font-size:1.2rem; font-weight:900; display:none; align-items:center; justify-content:center; box-shadow:0 4px 16px rgba(201,147,58,.4); transition:transform .3s; z-index:500; }
+    #topBtn:hover { transform:translateY(-3px); }
+    #topBtn.visible { display:flex; }
+    #waFloat { position:fixed; bottom:5.5rem; right:1.8rem; z-index:500; width:52px; height:52px; border-radius:50%; background:#25D366; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 18px rgba(37,211,102,.5); transition:transform .3s,box-shadow .3s; text-decoration:none; }
+    #waFloat:hover { transform:scale(1.1); box-shadow:0 6px 24px rgba(37,211,102,.7); }
+
+
+    .reveal { opacity:0; transform:translateY(28px); transition:opacity .7s ease,transform .7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    
+    @media(max-width:900px) {
+      #about { grid-template-columns:1fr; }
+      #enquiry { grid-template-columns:1fr; gap:2.5rem; }
+      .footer-top { grid-template-columns:1fr 1fr; }
+      .process-step::after { display:none; }
+    }
+    @media(max-width:640px) {
+      .nav-links { display:none; flex-direction:column; position:absolute; top:72px; left:0; width:100%; background:var(--brown-deep); padding:1.5rem 5%; border-bottom:1px solid var(--gold); gap:1rem; }
+      .nav-links.open { display:flex; }
+      .hamburger { display:flex; }
+      .form-row { grid-template-columns:1fr; }
+      .footer-top { grid-template-columns:1fr; }
+      .about-visual { height:280px; }
+      .hero-stats { gap:1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+
+<nav>
+  <div class="nav-logo">
+    <span class="nav-logo-main">Mani Construction</span>
+    <span class="nav-logo-sub">K. Subramanian · Tenkasi</span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#enquiry" class="nav-cta">Enquire Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span></span> Trusted Builder in Tenkasi Since 2005
+    </div>
+    <h1>
+      Building Dreams,
+      <em>Crafting Lives.</em>
+    </h1>
+    <div class="hero-line"></div>
+    <p>Mani Construction delivers excellence in home building, interior &amp; exterior decoration, painting, bathrooms, and all construction works — with quality materials, honest pricing, and over 20 years of trusted craftsmanship in Tenkasi.</p>
+    <div class="hero-btns">
+      <a href="#enquiry" class="btn btn-gold">Get Free Quote</a>
+      <a href="#services" class="btn btn-outline">Our Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">20+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Projects Completed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+
+<section id="services">
+  <div class="reveal">
+    <div class="section-label">What We Offer</div>
+    <h2>Our Services</h2>
+    <p class="section-intro">From laying the foundation to the finishing touch — we handle every aspect of your construction needs with precision and care.</p>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <span class="service-icon">🏠</span>
+      <h3>Home Construction</h3>
+      <p>Full residential building construction — from blueprint to handover. Quality materials, on-time delivery, and lasting structure guaranteed.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🎨</span>
+      <h3>Painting Works</h3>
+      <p>Interior and exterior painting using premium paints. Smooth finishes, vibrant colours, and weatherproof coatings for long-lasting beauty.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🛋️</span>
+      <h3>Interior Decoration</h3>
+      <p>Transform your space with elegant interiors — false ceilings, wall textures, modular wardrobes, flooring, and designer fixtures.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🏗️</span>
+      <h3>Exterior Decoration</h3>
+      <p>Elevation design, cladding, facade work, garden walls, and compound walls that give your home a striking, lasting impression.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🚿</span>
+      <h3>Bathroom Works</h3>
+      <p>Complete bathroom construction and renovation — tiling, plumbing, fittings, waterproofing, and premium sanitary installations.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🔧</span>
+      <h3>Plumbing &amp; Electrical</h3>
+      <p>Safe and reliable plumbing lines, water connections, and electrical wiring done by licensed, experienced professionals.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🏢</span>
+      <h3>Commercial Buildings</h3>
+      <p>Shops, offices, and commercial spaces built to your specifications with durable RCC structures and modern finishes.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🔨</span>
+      <h3>Small &amp; Repair Works</h3>
+      <p>Crack repairs, waterproofing, extension work, re-tiling, leakage fixing — no job is too small. We handle it all.</p>
+    </div>
+  </div>
+</section>
+
+
+<section id="about">
+  <div class="about-visual reveal">
+    <div class="about-placeholder">🏛️</div>
+    <div class="about-badge">
+      <div class="big">20+</div>
+      <div class="lbl">Years of Excellence</div>
+    </div>
+  </div>
+  <div class="about-text reveal">
+    <div class="section-label">About Us</div>
+    <h2>Built on Trust &amp; Quality</h2>
+    <p>Mani Construction was founded by <strong>K. Subramanian</strong>, a seasoned construction professional based in <strong>Tenkasi, Tamil Nadu</strong>. With over two decades of hands-on experience, he has built a reputation for delivering homes and structures that stand the test of time.</p>
+    <p>We believe that every home is a dream — and every dream deserves to be built right. Our team brings dedication, craftsmanship, and transparency to every project, big or small.</p>
+    <p>From the first brick to the final coat of paint, we are with you every step of the way — on time, within budget, and beyond expectation.</p>
+    <div class="highlights">
+      <div class="hl">
+        <div class="hl-icon">✅</div>
+        <div class="hl-text">
+          <h4>Licensed &amp; Experienced</h4>
+          <p>Certified construction team with proven expertise.</p>
+        </div>
+      </div>
+      <div class="hl">
+        <div class="hl-icon">💰</div>
+        <div class="hl-text">
+          <h4>Transparent Pricing</h4>
+          <p>Clear quotations before work begins — no hidden costs.</p>
+        </div>
+      </div>
+      <div class="hl">
+        <div class="hl-icon">⏱️</div>
+        <div class="hl-text">
+          <h4>On-Time Delivery</h4>
+          <p>We respect your time and commit to every deadline.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="why">
+  <div class="reveal">
+    <div class="section-label">Our Promise</div>
+    <h2>Why Choose Mani Construction?</h2>
+    <p class="section-intro">We don't just construct buildings — we build relationships. Here is what makes us different from the rest.</p>
+  </div>
+  <div class="why-grid reveal">
+    <div class="why-card">
+      <div class="icon">🏆</div>
+      <h3>20+ Years Experience</h3>
+      <p>Decades of local expertise in Tenkasi — we know the soil, climate, and best materials for this region.</p>
+    </div>
+    <div class="why-card">
+      <div class="icon">🧱</div>
+      <h3>Quality Materials</h3>
+      <p>Only certified, grade-A materials — from cement and steel to tiles and fittings. Zero compromise on quality.</p>
+    </div>
+    <div class="why-card">
+      <div class="icon">👷</div>
+      <h3>Skilled Workforce</h3>
+      <p>Our masons, electricians, plumbers, and painters are experienced professionals who take pride in their craft.</p>
+    </div>
+    <div class="why-card">
+      <div class="icon">📞</div>
+      <h3>Personal Attention</h3>
+      <p>Mr. K. Subramanian personally oversees every project. You deal directly with the owner — no middlemen.</p>
+    </div>
+    <div class="why-card">
+      <div class="icon">📋</div>
+      <h3>End-to-End Service</h3>
+      <p>From site planning to final handover — we manage the entire process so you stay stress-free.</p>
+    </div>
+    <div class="why-card">
+      <div class="icon">🌟</div>
+      <h3>500+ Happy Families</h3>
+      <p>Hundreds of satisfied families across Tenkasi trust Mani Construction for their dream homes.</p>
+    </div>
+  </div>
+</section>
+
+
+<section id="process">
+  <div class="reveal">
+    <div class="section-label" style="justify-content:center;">How We Work</div>
+    <h2>Our Simple 5-Step Process</h2>
+    <p class="section-intro" style="margin:0 auto 3rem;">Simple, transparent, and completely stress-free from start to finish.</p>
+  </div>
+  <div class="process-steps reveal">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <h3>Initial Enquiry</h3>
+      <p>Call us or fill the enquiry form. Tell us what you need and your budget.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <h3>Site Visit</h3>
+      <p>Mr. Subramanian visits your site personally and assesses requirements.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <h3>Free Quotation</h3>
+      <p>You receive a detailed, transparent cost estimate with no hidden charges.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <h3>Construction</h3>
+      <p>Work begins on schedule with regular updates and quality checks every stage.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">05</div>
+      <h3>Handover</h3>
+      <p>Final inspection, snag fixing, and proud handover of your dream project.</p>
+    </div>
+  </div>
+</section>
+
+
+<section id="enquiry">
+  <div class="enquiry-info reveal">
+    <div class="section-label">Get In Touch</div>
+    <h2>Let's Build Something Great Together</h2>
+    <p>Ready to start your project? Send us a message and we'll get back to you within 24 hours. Or simply call us directly!</p>
+
+    <div class="contact-item">
+      <div class="c-icon">📞</div>
+      <div>
+        <h4>Phone / WhatsApp</h4>
+        <p><a href="tel:+919486378071">+91 94863 78071</a></p>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="c-icon">👷</div>
+      <div>
+        <h4>Owner</h4>
+        <p>K. Subramanian</p>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="c-icon">📍</div>
+      <div>
+        <h4>Location</h4>
+        <p>Tenkasi, Tamil Nadu, India</p>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="c-icon">🕐</div>
+      <div>
+        <h4>Working Hours</h4>
+        <p>Monday – Saturday: 8:00 AM – 7:00 PM</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="enquiry-form reveal">
+    <h3>📩 Send an Enquiry</h3>
+    <div id="enquiryForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">Your Name *</label>
+          <input type="text" id="fname" placeholder="e.g. Ramesh Kumar" />
+        </div>
+        <div class="form-group">
+          <label for="fphone">Contact Number *</label>
+          <input type="tel" id="fphone" placeholder="e.g. 98765 43210" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="fwork">Work Required *</label>
+        <select id="fwork">
+          <option value="" disabled selected>Select type of work…</option>
+          <option>Home Construction (New)</option>
+          <option>Interior Decoration</option>
+          <option>Exterior Decoration</option>
+          <option>Painting – Interior</option>
+          <option>Painting – Exterior</option>
+          <option>Bathroom Works</option>
+          <option>Plumbing Works</option>
+          <option>Electrical Works</option>
+          <option>Commercial Building</option>
+          <option>Small / Repair Works</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="flocation">Project Location</label>
+        <input type="text" id="flocation" placeholder="e.g. Tenkasi, Courtallam, Kadayanallur…" />
+      </div>
+      <div class="form-group">
+        <label for="fbudget">Approximate Budget</label>
+        <select id="fbudget">
+          <option value="" disabled selected>Select budget range…</option>
+          <option>Below Rs.5 Lakhs</option>
+          <option>Rs.5 – Rs.15 Lakhs</option>
+          <option>Rs.15 – Rs.30 Lakhs</option>
+          <option>Rs.30 – Rs.60 Lakhs</option>
+          <option>Above Rs.60 Lakhs</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="fmsg">Your Message / Details</label>
+        <textarea id="fmsg" placeholder="Describe your project, timeline, or any questions you have…"></textarea>
+      </div>
+      <button class="btn-submit" onclick="submitForm()">Send Enquiry →</button>
+    </div>
+
+    <div class="form-success" id="formSuccess">
+      <div class="tick">✅</div>
+      <h4>Thank You!</h4>
+      <p>Your enquiry has been received.<br>Mr. K. Subramanian will contact you shortly.</p>
+      <p style="margin-top:1rem;color:var(--gold);">Or call directly: <a href="tel:+919486378071" class="call-link">+91 94863 78071</a></p>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">Mani Construction</div>
+      <span class="footer-tagline">Building Excellence · Tenkasi, Tamil Nadu</span>
+      <p>Trusted construction company serving Tenkasi and surrounding areas. Quality, honesty, and craftsmanship in every project — led personally by K. Subramanian.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Our Services</h4>
+      <ul>
+        <li><a href="#services">Home Construction</a></li>
+        <li><a href="#services">Painting Works</a></li>
+        <li><a href="#services">Interior Decoration</a></li>
+        <li><a href="#services">Exterior Decoration</a></li>
+        <li><a href="#services">Bathroom Works</a></li>
+        <li><a href="#services">Small &amp; Repair Works</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#why">Why Choose Us</a></li>
+        <li><a href="#process">Our Process</a></li>
+        <li><a href="#enquiry">Contact / Enquiry</a></li>
+        <li><a href="tel:+919486378071">📞 Call Now</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 <span>Mani Construction</span>. All rights reserved. | K. Subramanian, Tenkasi.</p>
+    <p>Made with <span>♥</span> for quality construction</p>
+  </div>
+</footer>
+
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<a href="https://wa.me/919486378071?text=Hello%20Mani%20Construction%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" id="waFloat" title="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="white"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.833.738 5.49 2.027 7.8L0 32l8.418-2.004A15.93 15.93 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 01-6.773-1.853l-.486-.29-5.003 1.192 1.238-4.875-.317-.5A13.267 13.267 0 012.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.29-9.957c-.4-.2-2.364-1.165-2.73-1.298-.366-.133-.633-.2-.9.2-.266.4-1.032 1.298-1.265 1.565-.233.267-.466.3-.866.1-.4-.2-1.688-.622-3.215-1.983-1.188-1.06-1.99-2.37-2.223-2.77-.233-.4-.025-.616.175-.815.18-.18.4-.466.6-.7.2-.233.266-.4.4-.666.133-.267.066-.5-.033-.7-.1-.2-.9-2.165-1.233-2.965-.325-.78-.655-.674-.9-.686l-.766-.013c-.267 0-.7.1-1.066.5-.366.4-1.4 1.365-1.4 3.33s1.433 3.864 1.633 4.13c.2.267 2.82 4.303 6.832 6.032.955.413 1.7.66 2.282.845.959.305 1.832.262 2.522.159.769-.115 2.364-.966 2.697-1.9.333-.933.333-1.733.233-1.9-.1-.166-.366-.266-.766-.466z"/></svg>
+</a>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('topBtn');
+    window.scrollY > 400 ? btn.classList.add('visible') : btn.classList.remove('visible');
+  });
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  function submitForm() {
+    const name     = document.getElementById('fname').value.trim();
+    const phone    = document.getElementById('fphone').value.trim();
+    const work     = document.getElementById('fwork').value;
+    const location = document.getElementById('flocation').value.trim();
+    const budget   = document.getElementById('fbudget').value;
+    const msg      = document.getElementById('fmsg').value.trim();
+
+    if (!name)  { alert('Please enter your name.'); return; }
+    if (!phone) { alert('Please enter your contact number.'); return; }
+    if (!work)  { alert('Please select the type of work required.'); return; }
+
+    // Build WhatsApp message
+    const ownerNumber = '919486378071'; // +91 94863 78071
+    let waText = `🏗️ *New Enquiry – Mani Construction*\n\n`;
+    waText += `👤 *Name:* ${name}\n`;
+    waText += `📞 *Phone:* ${phone}\n`;
+    waText += `🔨 *Work Required:* ${work}\n`;
+    if (location) waText += `📍 *Project Location:* ${location}\n`;
+    if (budget)   waText += `💰 *Budget:* ${budget}\n`;
+    if (msg)      waText += `💬 *Message:* ${msg}\n`;
+    waText += `\n_Sent from Mani Construction Website_`;
+
+    const encoded = encodeURIComponent(waText);
+    const waURL   = `https://wa.me/${ownerNumber}?text=${encoded}`;
+
+    // Open WhatsApp
+    window.open(waURL, '_blank');
+
+    // Show success
+    document.getElementById('enquiryForm').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+</script>
+</body>
+</html>
